@@ -1,0 +1,6 @@
+@GolfStore_HostAddress = http://localhost:5157
+
+GET {{GolfStore_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

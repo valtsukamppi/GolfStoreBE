@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36202.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GolfStore", "GolfStore.csproj", "{B3B95F72-B436-4B96-B2FF-7127B901B1E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GolfStore.Tests", "..\GolfStore.Tests\GolfStore.Tests.csproj", "{C23EDED1-6E3C-4BBA-8D35-F248D22B8747}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B3B95F72-B436-4B96-B2FF-7127B901B1E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3B95F72-B436-4B96-B2FF-7127B901B1E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B3B95F72-B436-4B96-B2FF-7127B901B1E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B3B95F72-B436-4B96-B2FF-7127B901B1E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C23EDED1-6E3C-4BBA-8D35-F248D22B8747}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C23EDED1-6E3C-4BBA-8D35-F248D22B8747}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C23EDED1-6E3C-4BBA-8D35-F248D22B8747}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C23EDED1-6E3C-4BBA-8D35-F248D22B8747}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8FE20276-089F-406D-89F3-D67740303989}
+	EndGlobalSection
+EndGlobal
