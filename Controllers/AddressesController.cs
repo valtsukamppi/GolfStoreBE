@@ -1,16 +1,16 @@
-﻿using Microsoft.AspNetCore.Authorization; // Käytetään, jos halutaan suojata päätepisteitä
+﻿using Microsoft.AspNetCore.Authorization; 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using GolfStore.Models; // Osoitemallin (Address) sijainti
-using System.Linq; // Tarvitaan LINQ-kyselyihin
-using Microsoft.EntityFrameworkCore; // Tarvitaan Entity Framework Core -toiminnallisuuksiin (ei käytetty tässä, mutta hyvä olla mukana)
-using System.Security.Claims; // Käytetään käyttäjätunnuksen (Claim) hakemiseen autentikaatiossa (ei käytössä, mutta lisätty vaadittujen usingien joukkoon)
+using GolfStore.Models; 
+using System.Linq; 
+using Microsoft.EntityFrameworkCore; 
+using System.Security.Claims; 
 using System;
-using System.Collections.Generic; // Tarvitaan IEnumerable:lle
+using System.Collections.Generic; 
 
 namespace GolfStore.Controllers
 {
-    [Route("api/[controller]")] // Määrittelee reitin: /api/addresses
+    [Route("api/[controller]")] 
     [ApiController]
     public class AddressesController : ControllerBase
     {
