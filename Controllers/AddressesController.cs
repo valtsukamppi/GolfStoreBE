@@ -14,35 +14,34 @@ namespace GolfStore.Controllers
     [ApiController]
     public class AddressesController : ControllerBase
     {
-        private readonly GolfStoreContext _db; // Tietokantayhteyden instanssi
+        private readonly GolfStoreContext _db; 
 
-        // Konstruktori: Injektoi GolfStoreContext-tietokantayhteyden
         public AddressesController(GolfStoreContext db)
         {
             _db = db;
         }
 
-        // =======================
+        
         // GET: api/addresses
-        // Hakee kaikki osoitteet (yleensä käytetään vain hallintapaneelissa)
-        // =======================
+        // Hakee kaikki osoitteet 
+        
         [HttpGet]
         public ActionResult<IEnumerable<Address>> GetAll()
         {
             try
             {
-                return Ok(_db.Addresses.ToList()); // Palauttaa 200 OK ja kaikki osoitteet
+                return Ok(_db.Addresses.ToList()); 
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Virhe haettaessa osoitteita: {ex.Message}"); // Palauttaa 500 Internal Server Error
+                return StatusCode(500, $"Virhe haettaessa osoitteita: {ex.Message}"); 
             }
         }
 
-        // =======================
+        
         // GET: api/addresses/user/{userId}
         // Hakee kaikki tietyn käyttäjän osoitteet
-        // =======================
+        
         [HttpGet("user/{userId}")]
         public ActionResult<IEnumerable<Address>> GetByUserId(int userId)
         {
@@ -61,10 +60,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // GET: api/addresses/{id}
         // Hakee yhden osoitteen ID:n perusteella
-        // =======================
+        
         [HttpGet("{id}")]
         public ActionResult<Address> GetById(int id)
         {
@@ -83,10 +82,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // POST: api/addresses
         // Lisää uuden osoitteen (olettaen, että Address-malli sisältää tarvittavat kentät kuten UserId)
-        // =======================
+        
         [HttpPost]
         public ActionResult<Address> Create([FromBody] Address address)
         {
@@ -107,10 +106,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // PUT: api/addresses/{id}
         // Muokkaa olemassa olevaa osoitetta ID:n perusteella
-        // =======================
+        
         [HttpPut("{id}")]
         public ActionResult Update(int id, [FromBody] Address updatedAddress)
         {
@@ -137,10 +136,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // DELETE: api/addresses/{id}
         // Poistaa osoitteen ID:n perusteella
-        // =======================
+        
         [HttpDelete("{id}")]
         public ActionResult Delete(int id)
         {
@@ -162,11 +161,11 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // PUT: api/addresses/user/{userId}/default
         // Päivittää tai lisää käyttäjän oletusosoitteen.
         // Jos oletusosoite on jo olemassa, se päivitetään. Muuten luodaan uusi.
-        // =======================
+        
         [HttpPut("user/{userId}/default")]
         public ActionResult UpdateDefaultAddress(int userId, [FromBody] Address updatedAddress)
         {

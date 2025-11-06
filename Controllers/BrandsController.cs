@@ -2,17 +2,16 @@
 using Microsoft.AspNetCore.Mvc;
 using GolfStore.Models;
 using GolfStore.DTOs;
-using System.Linq; // Tarvitaan LINQ-kyselyihin
 using System;
-using System.Threading.Tasks; // Tarvitaan asynkroniseen FindAsync-metodiin
+using System.Threading.Tasks; 
 
 namespace GolfStore.Controllers
 {
-    [Route("api/[controller]")] // Määrittelee reitin: /api/brands
+    [Route("api/[controller]")] 
     [ApiController]
     public class BrandsController : ControllerBase
     {
-        private readonly GolfStoreContext _db; // Tietokantayhteyden (DbContext) instanssi
+        private readonly GolfStoreContext _db; 
 
         // Konstruktori: Injektoi GolfStoreContext-tietokantayhteyden
         public BrandsController(GolfStoreContext context)
@@ -20,10 +19,10 @@ namespace GolfStore.Controllers
             _db = context;
         }
 
-        // =======================
+        
         // GET: api/brands
         // Palauttaa kaikki brändit listana.
-        // =======================
+        
         [HttpGet]
         public ActionResult GetAllBrands()
         {
@@ -31,7 +30,7 @@ namespace GolfStore.Controllers
             {
                 // Hakee kaikki brändit tietokannasta
                 var brands = _db.Brands
-// Projektio: Valitaan vain BrandID ja Name
+                // Projektio: Valitaan vain BrandID ja Name
                     .Select(b => new
                     {
                         b.BrandID,
@@ -48,10 +47,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // POST: api/brands
         // Lisää uuden brändin tietokantaan DTO-objektista.
-        // =======================
+        
         [HttpPost]
         [ProducesResponseType(typeof(BrandDto), 201)] // Määrittää, että onnistuessa palautetaan 201 Created
         public ActionResult AddNew([FromBody] BrandCreateDto dto)
@@ -81,10 +80,10 @@ namespace GolfStore.Controllers
             return CreatedAtAction(nameof(GetAllBrands), new { id = brand.BrandID }, resultDto);
         }
 
-        // =======================
+        
         // DELETE: api/brands/{id}
         // Poistaa brändin annetulla ID:llä, jos sillä ei ole liitettyjä tuotteita tai malleja.
-        // =======================
+        
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBrand(int id)
         {

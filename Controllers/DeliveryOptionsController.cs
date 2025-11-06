@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization; // Tarvitaan [Authorize] ja [AllowAnonymous] attribuuteille
+﻿using Microsoft.AspNetCore.Authorization; 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using GolfStore.Models; // Sisältää DeliveryOption-mallin ja GolfStoreContext-kontekstin
-using System.Linq; // Tarvitaan LINQ-kyselyihin
-using Microsoft.EntityFrameworkCore; // Tarvitaan Entity Framework Core -toiminnallisuuksiin (esim. DbContext)
-using System.Security.Claims; // Tarvitaan käyttäjän tietojen käsittelyyn autentikaation jälkeen
+using GolfStore.Models; 
+using System.Linq; 
+using Microsoft.EntityFrameworkCore; 
+using System.Security.Claims; 
 using System;
 using System.Collections.Generic;
 
@@ -21,11 +21,9 @@ namespace GolfStore.Controllers
         {
             db = dbparametri;
         }
-
-        // =======================
+  
         // GET: api/deliveryoptions
-        // Hakee kaikki toimitusvaihtoehdot (saatavilla kaikille käyttäjille)
-        // =======================
+        // Hakee kaikki toimitusvaihtoehdot (saatavilla kaikille käyttäjille)    
         [HttpGet]
         [AllowAnonymous] // Sallii pääsyn kaikille (ei vaadi kirjautumista)
         public ActionResult GetAllDeliveryOptions()
@@ -43,10 +41,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // GET: api/deliveryoptions/{id}
         // Hakee yhden toimitusvaihtoehdon ID:n perusteella
-        // =======================
+        
         [HttpGet("{id}")]
         [AllowAnonymous]
         public ActionResult GetDeliveryOptionById(int id)
@@ -67,10 +65,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // POST: api/deliveryoptions
         // Lisää uuden toimitusvaihtoehdon (vaatii Admin-oikeudet, tällä hetkellä kommentoitu pois)
-        // =======================
+        
         [HttpPost]
         // [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin")]
         public ActionResult AddNew([FromBody] DeliveryOption option)
@@ -87,10 +85,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // PUT: api/deliveryoptions/{id}
         // Muokkaa olemassa olevaa toimitusvaihtoehtoa (vaatii Admin-oikeudet, tällä hetkellä kommentoitu pois)
-        // =======================
+        
         [HttpPut("{id}")]
         // [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin")]
         public ActionResult UpdateDeliveryOption(int id, [FromBody] DeliveryOption updatedOption)
@@ -117,10 +115,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // DELETE: api/deliveryoptions/{id}
         // Poistaa toimitusvaihtoehdon 
-        // =======================
+        
         [HttpDelete("{id}")]
         
         public ActionResult DeleteDeliveryOption(int id)

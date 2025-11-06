@@ -1,29 +1,27 @@
-﻿using GolfStore.Models; // Mallit, kuten Model ja Brand
+﻿using GolfStore.Models; 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore; // Tarvitaan Include()-metodia varten
+using Microsoft.EntityFrameworkCore; 
 using System;
 using System.Linq;
 using System.Threading.Tasks;
 
 namespace GolfStore.Controllers
 {
-    [Route("api/[controller]")] // Määrittelee reitin: /api/Models
+    [Route("api/[controller]")] 
     [ApiController]
     public class ModelsController : ControllerBase
     {
-        private readonly GolfStoreContext db; // Tietokantakonteksti
+        private readonly GolfStoreContext db; 
 
         // Konstruktori: Injektoi GolfStoreContextin
         public ModelsController(GolfStoreContext context)
         {
             db = context;
         }
-
-        // =======================
+     
         // GET: api/models
-        // Hakee kaikki mallit liitettyine Brand-tietoineen
-        // =======================
+        // Hakee kaikki mallit liitettyine Brand-tietoineen      
         [HttpGet]
         public ActionResult GetAllModels()
         {
@@ -54,11 +52,9 @@ namespace GolfStore.Controllers
                 return BadRequest($"Tapahtui virhe: {ex.Message}"); // Palauttaa 400 Bad Request
             }
         }
-
-        // =======================
+      
         // POST: api/models
         // Lisää uuden Model-entiteetin tietokantaan
-        // =======================
         [HttpPost]
         public async Task<ActionResult<Model>> AddModel([FromBody] Model model)
         {
@@ -72,11 +68,9 @@ namespace GolfStore.Controllers
             // Palauttaa 201 Created ja luodun olion, sekä headerin sijainnilla
             return CreatedAtAction(nameof(GetAllModels), new { id = model.ModelID }, model);
         }
-
-        // =======================
+      
         // DELETE: api/models/{id}
-        // Poistaa mallin ID:n perusteella
-        // =======================
+        // Poistaa mallin ID:n perusteella      
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteModel(int id)
         {

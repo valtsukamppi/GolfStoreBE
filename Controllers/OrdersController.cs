@@ -22,10 +22,10 @@ namespace GolfStore.Controllers
             db = dbparametri;
         }
 
-        // =======================
+        
         // GET: api/orders
         // Hakee kaikki tilaukset. Huom: Käyttöoikeustarkistukset on poistettu.
-        // =======================
+        
         [HttpGet]
         // [Authorize(Roles = "Admin")] // Poistettu: Ei vaadi Admin-roolia
         public ActionResult GetAll()
@@ -76,10 +76,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // GET: api/orders/{id}
         // Hakee yhden tilauksen ID:n perusteella. Huom: Käyttöoikeustarkistus on poistettu.
-        // =======================
+        
         [HttpGet("{id}")]
         public ActionResult GetOneOrderById(int id)
         {
@@ -115,10 +115,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // POST: api/orders
         // Luo uuden tilauksen
-        // =======================
+        
         [HttpPost]
         public ActionResult CreateOrder([FromBody] Order order)
         {
@@ -165,10 +165,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // DELETE: api/orders/{id}
         // Poistaa tilauksen. Huom: Käyttöoikeustarkistus on poistettu.
-        // =======================
+        
         [HttpDelete("{id}")]
         // [Authorize(Roles = "Admin")] // Poistettu: Ei vaadi Admin-roolia
         public ActionResult DeleteOrder(int id)
@@ -202,10 +202,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // GET: api/orders/myorders/{userId}
         // Hakee kaikki tietyn käyttäjän tilaukset. Huom: Käyttöoikeustarkistus on poistettu.
-        // =======================
+        
         [HttpGet("myorders/{userId}")]
         public ActionResult GetUserOrders(int userId)
         {

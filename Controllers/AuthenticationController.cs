@@ -1,13 +1,13 @@
-﻿using GolfStore.Models; // Sisältää Credentials- ja mahdollisesti User/LoginResult-mallit
-using GolfStore.Services.Interfaces; // Tunnistuspalvelun rajapinta (esim. IAuthenticateService)
+﻿using GolfStore.Models; 
+using GolfStore.Services.Interfaces; 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Cryptography; // Tarvitaan MD5-hashaukseen
-using System.Text; // Tarvitaan merkkijonon muuttamiseen tavutaulukoksi
+using System.Security.Cryptography; 
+using System.Text; 
 
 namespace GolfStore.Controllers
 {
-    [Route("api/[controller]")] // Määrittelee reitin: /api/authentication
+    [Route("api/[controller]")] 
     [ApiController]
     public class AuthenticationController : ControllerBase
     {
@@ -20,11 +20,11 @@ namespace GolfStore.Controllers
             _authenticateService = authenticateService;
         }
 
-        // =======================
+        
         // POST: api/authentication
         // Tunnistautumispiste (sisäänkirjautuminen).
         // Ottaa vastaan käyttäjätunnukset (Credentials) pyynnön rungosta.
-        // =======================
+        
         [HttpPost]
         public ActionResult Post([FromBody] Credentials tunnukse)
         {
@@ -33,9 +33,7 @@ namespace GolfStore.Controllers
 
             if (loggedUser == null)
             {
-                // 2. Jos tunnistautuminen epäonnistui, kokeillaan MD5-hashattua versiota
-                // Tämä logiikka sallii käyttäjän kirjautua sisään, vaikka hänen selväkielinen salasanansa
-                // olisi tallennettu MD5-muodossa tietokantaan. (Huom: MD5 on heikko, ja SHA256 olisi suositeltavampi)
+                // 2. Jos tunnistautuminen epäonnistui, kokeillaan MD5-hashattua versiota              
 
                 var md5Password = CreateMd5(tunnukse.Password);
                 loggedUser = _authenticateService.Authenticate(tunnukse.Username, md5Password);
@@ -49,9 +47,9 @@ namespace GolfStore.Controllers
             return Ok(loggedUser); // Palauttaa 200 OK
         }
 
-        // =======================
+        
         // Yksityinen apumetodi: Luo MD5-hashin annetusta merkkijonosta
-        // =======================
+        
         private string CreateMd5(string input)
         {
             using (var md5 = MD5.Create()) // Luodaan MD5-hashausolio

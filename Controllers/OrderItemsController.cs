@@ -50,7 +50,7 @@ namespace GolfStore.Controllers
                 // Haetaan OrderItems-rivit, jotka kuuluvat tähän tilaukseen.
                 var orderItems = db.OrderItems
           .Where(oi => oi.OrderId == orderId)
-// Ladataan liitetyt Product-tiedot mukaan samaan kyselyyn (Eager loading).
+                // Ladataan liitetyt Product-tiedot mukaan samaan kyselyyn (Eager loading).
                     .Include(oi => oi.Product)
           .ToList(); // Suoritetaan kysely ja muutetaan lista.
 

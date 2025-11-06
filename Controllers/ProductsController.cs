@@ -18,10 +18,10 @@ namespace GolfStore.Controllers
             db = dbparametri;
         }
 
-        // =======================
+        
         // GET: api/products
         // Palauttaa kaikki tuotteet listana, sisältäen tiedot brändeistä, malleista ja myyjästä.
-        // =======================
+        
         [HttpGet]
         public ActionResult GetAllProducts()
         {
@@ -69,10 +69,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // GET: api/products/{id}
         // Palauttaa yhden tuotteen id:n perusteella.
-        // =======================
+        
         [HttpGet("{id}")]
         public ActionResult GetOneProductById(int id)
         {
@@ -119,10 +119,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // POST: api/products
         // Lisää uuden tuotteen tietokantaan.
-        // =======================
+        
         [HttpPost]
         public ActionResult AddNew([FromBody] Product pro)
         {
@@ -134,10 +134,10 @@ namespace GolfStore.Controllers
             return Ok(pro);
         }
 
-        // =======================
+        
         // PUT: api/products/{id}
         // Muokkaa olemassa olevaa tuotetta annetulla ID:llä.
-        // =======================
+        
         [HttpPut("{id}")]
         public ActionResult EditProduct(int id, [FromBody] Product product)
         {
@@ -175,10 +175,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // DELETE: api/products/{id}
         // Poistaa tuotteen annetulla ID:llä.
-        // =======================
+        
         [HttpDelete("{id}")]
         public ActionResult Delete(int id)
         {
@@ -211,10 +211,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        // =======================
+        
         // GET: api/products/title/{title}
         // Palauttaa tuotteet, joiden otsikko sisältää annetun merkkijonon.
-        // =======================
+        
         [HttpGet("title/{title}")]
         public ActionResult GetByTitle(string title)
         {
