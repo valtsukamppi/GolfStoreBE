@@ -10,24 +10,22 @@ using System;
 namespace GolfStore.Controllers
 {
     
-    [Route("api/[controller]")] // Määrittelee reitin: /api/Orders
+    [Route("api/[controller]")] 
     [ApiController]
     public class OrdersController : ControllerBase
     {
-        private readonly GolfStoreContext db; // Tietokantakonteksti
+        private readonly GolfStoreContext db; 
 
-        // Konstruktori: Injektoi GolfStoreContextin
+        // Konstruktori
         public OrdersController(GolfStoreContext dbparametri)
         {
             db = dbparametri;
         }
-
-        
+   
         // GET: api/orders
         // Hakee kaikki tilaukset. Huom: Käyttöoikeustarkistukset on poistettu.
         
         [HttpGet]
-        // [Authorize(Roles = "Admin")] // Poistettu: Ei vaadi Admin-roolia
         public ActionResult GetAll()
         {
             try

@@ -19,10 +19,9 @@ namespace GolfStore.Controllers
         // Konstruktori
         public UsersController(GolfStoreContext dbparametri)
         {
-            db = dbparametri; // Asetetaan tietokantakonteksti
+            db = dbparametri; 
         }
 
-        
         // GET: api/Users
         // Hakee kaikki käyttäjät. Piilottaa salasanat.
         
@@ -38,7 +37,6 @@ namespace GolfStore.Controllers
             }
             return Ok(users); // Palauttaa 200 OK ja käyttäjälistan
         }
-
         
         // POST: api/Users
         // Uuden käyttäjän rekisteröinti
@@ -62,8 +60,7 @@ namespace GolfStore.Controllers
                 return BadRequest($"Rekisteröinti epäonnistui: {ex.InnerException?.Message ?? ex.Message}");
             }
         }
-
-        
+       
         // GET: api/Users/{id}
         // Hakee yksittäisen käyttäjän tiedot ID:n perusteella
         
@@ -111,9 +108,7 @@ namespace GolfStore.Controllers
                 return BadRequest($"Virhe: {ex.Message}");
             }
         }
-
-
-        
+     
         // DELETE: api/Users/{id}
         // Käyttäjän poistaminen
         
@@ -137,8 +132,7 @@ namespace GolfStore.Controllers
                 return BadRequest($"Poistaminen epäonnistui: {ex.Message}"); // Palauttaa virheen
             }
         }
-
-        
+    
         // PUT: api/Users/{id}
         // Käyttäjän tietojen muokkaaminen
         
@@ -190,8 +184,7 @@ namespace GolfStore.Controllers
                 return BadRequest($"Päivitys epäonnistui: {ex.Message}"); // Palauttaa virheen
             }
         }
-
-        
+   
         // PUT: api/Users/{id}/password
         // Salasanan päivittäminen erillisellä päätepisteellä
         

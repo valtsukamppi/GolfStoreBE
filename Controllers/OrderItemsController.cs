@@ -1,26 +1,24 @@
-﻿using Microsoft.AspNetCore.Authorization; // Tarvitaan käyttöoikeuksien hallintaan (esim. roolipohjainen esto).
-using Microsoft.AspNetCore.Http; // Tarjoaa perustoimintoja HTTP-pyynnöille ja vastauksille.
-using Microsoft.AspNetCore.Mvc; // Sisältää API-kontrollerien tarvitsemat perusluokat (esim. ControllerBase, ActionResult).
-using GolfStore.Models; // Sisältää tietokantataulujen mallit (esim. OrderItem, Order, Product).
-using System.Linq; // Sisältää LINQ-toiminnot (esim. Where, ToList).
-using Microsoft.EntityFrameworkCore; // Sisältää Entity Framework Core -toiminnot (esim. Include).
-using System.Security.Claims; // Tarvitaan käyttäjän tunnistetietojen ja roolien käsittelyyn.
-using System; // Tarvitaan poikkeusten (Exception) käsittelyyn.
+﻿using Microsoft.AspNetCore.Authorization; 
+using Microsoft.AspNetCore.Http; 
+using Microsoft.AspNetCore.Mvc; 
+using GolfStore.Models; 
+using System.Linq; 
+using Microsoft.EntityFrameworkCore; 
+using System.Security.Claims; 
+using System; 
 
 namespace GolfStore.Controllers
-{
-    // Määrittelee reitin tälle kontrollerille, eli päätepiste on /api/OrderItems
+{  
     [Route("api/[controller]")]
-    [ApiController] // Ilmaisee, että tämä on API-kontrolleri, joka käyttää oletuksena JSON-muotoa.
+    [ApiController] 
     public class OrderItemsController : ControllerBase
     {
-        // Tietokantayhteyden konteksti (dependency injectionin avulla)
         private readonly GolfStoreContext db;
 
-        // Konstruktori, joka ottaa vastaan tietokantakontekstin.
+        // Konstruktori
         public OrderItemsController(GolfStoreContext dbparametri)
         {
-            db = dbparametri; // Alustetaan tietokantayhteys.
+            db = dbparametri; 
         }
 
         // Hakee kaikki rivit tietystä tilauksesta

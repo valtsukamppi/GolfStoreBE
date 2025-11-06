@@ -17,11 +17,9 @@ namespace GolfStore.Controllers
         {
             db = dbparametri;
         }
-
-        
+     
         // GET: api/products
-        // Palauttaa kaikki tuotteet listana, sisältäen tiedot brändeistä, malleista ja myyjästä.
-        
+        // Palauttaa kaikki tuotteet listana, sisältäen tiedot brändeistä, malleista ja myyjästä.     
         [HttpGet]
         public ActionResult GetAllProducts()
         {
@@ -68,11 +66,9 @@ namespace GolfStore.Controllers
                 return BadRequest($"Tapahtui virhe: {e.Message}");
             }
         }
-
-        
+      
         // GET: api/products/{id}
-        // Palauttaa yhden tuotteen id:n perusteella.
-        
+        // Palauttaa yhden tuotteen id:n perusteella.      
         [HttpGet("{id}")]
         public ActionResult GetOneProductById(int id)
         {
@@ -118,11 +114,9 @@ namespace GolfStore.Controllers
                 return BadRequest($"Tapahtui virhe: {e.Message}");
             }
         }
-
-        
+      
         // POST: api/products
-        // Lisää uuden tuotteen tietokantaan.
-        
+        // Lisää uuden tuotteen tietokantaan.       
         [HttpPost]
         public ActionResult AddNew([FromBody] Product pro)
         {
@@ -133,11 +127,9 @@ namespace GolfStore.Controllers
             // Palauttaa 200 OK ja luodun tuoteobjektin (sisältäen uuden ID:n)
             return Ok(pro);
         }
-
-        
+ 
         // PUT: api/products/{id}
-        // Muokkaa olemassa olevaa tuotetta annetulla ID:llä.
-        
+        // Muokkaa olemassa olevaa tuotetta annetulla ID:llä.    
         [HttpPut("{id}")]
         public ActionResult EditProduct(int id, [FromBody] Product product)
         {
@@ -174,8 +166,7 @@ namespace GolfStore.Controllers
                 return BadRequest($"Tapahtui virhe: {e.Message}");
             }
         }
-
-        
+ 
         // DELETE: api/products/{id}
         // Poistaa tuotteen annetulla ID:llä.
         
@@ -211,7 +202,6 @@ namespace GolfStore.Controllers
             }
         }
 
-        
         // GET: api/products/title/{title}
         // Palauttaa tuotteet, joiden otsikko sisältää annetun merkkijonon.
         

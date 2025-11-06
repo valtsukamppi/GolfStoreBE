@@ -69,8 +69,7 @@ namespace GolfStore.Controllers
         // POST: api/PaymentMethods
         // Lisää uuden maksutavan
         
-        [HttpPost] // Määrittää HTTP POST -päätepisteen.
-        // Huom: Tähän päätepisteeseen ei ole määritetty [Authorize]-rajoitusta, joten se on julkinen, ellei ylemmällä tasolla ole.
+        [HttpPost] 
         public ActionResult AddNew([FromBody] PaymentMethod method)
         {
             try
