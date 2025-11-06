@@ -8,24 +8,21 @@ using System.Security.Claims;
 
 namespace GolfStore.Controllers
 {
-    // Määrittelee reitin: /api/PaymentMethods
     [Route("api/[controller]")]
-    [ApiController] // Määrittää luokan API-kontrolleriksi.
+    [ApiController] 
     public class PaymentMethodsController : ControllerBase
-    {
-        // Tietokantakonteksti injektoidaan konstruktorin kautta.
+    {      
         private readonly GolfStoreContext db;
-
-        // Konstruktori: ottaa GolfStoreContext-instanssin käyttöön.
+      
         public PaymentMethodsController(GolfStoreContext dbparametri)
         {
-            db = dbparametri; // Asetetaan tietokantakonteksti.
+            db = dbparametri; 
         }
 
-        ===================
+        
         // GET: api/PaymentMethods
         // Hakee kaikki maksutavat
-        ===================
+        
         [HttpGet] // Määrittää HTTP GET -päätepisteen.
         [AllowAnonymous] // Sallii anonyymin pääsyn tähän päätepisteeseen (ei vaadi kirjautumista).
         public ActionResult GetAllPaymentMethods()
@@ -43,10 +40,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        ===================
+        
         // GET: api/PaymentMethods/{id}
         // Hakee yhden maksutavan ID:n perusteella
-        ===================
+        
         [HttpGet("{id}")] // Määrittää GET-päätepisteen ID-parametrille.
         [AllowAnonymous] // Sallii anonyymin pääsyn.
         public ActionResult GetPaymentMethodById(int id)
@@ -68,10 +65,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        ===================
+        
         // POST: api/PaymentMethods
         // Lisää uuden maksutavan
-        ===================
+        
         [HttpPost] // Määrittää HTTP POST -päätepisteen.
         // Huom: Tähän päätepisteeseen ei ole määritetty [Authorize]-rajoitusta, joten se on julkinen, ellei ylemmällä tasolla ole.
         public ActionResult AddNew([FromBody] PaymentMethod method)
@@ -90,10 +87,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        ===================
+        
         // PUT: api/PaymentMethods/{id}
         // Muokkaa maksutapaa ID:n perusteella
-        ===================
+        
         [HttpPut("{id}")] // Määrittää HTTP PUT -päätepisteen ID-parametrilla.
         public ActionResult UpdatePaymentMethod(int id, [FromBody] PaymentMethod updatedMethod)
         {
@@ -124,10 +121,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        ===================
+        
         // DELETE: api/PaymentMethods/{id}
         // Poistaa maksutavan ID:n perusteella
-        ===================
+        
         [HttpDelete("{id}")] // Määrittää HTTP DELETE -päätepisteen.
         public ActionResult DeletePaymentMethod(int id)
         {

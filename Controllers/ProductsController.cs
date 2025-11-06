@@ -10,9 +10,9 @@ namespace GolfStore.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-        private readonly GolfStoreContext db; // Tietokantayhteyden (DbContext) instanssi
+        private readonly GolfStoreContext db; 
 
-        // Konstruktori, joka injektoi GolfStoreContext-tietokantayhteyden
+        
         public ProductsController(GolfStoreContext dbparametri)
         {
             db = dbparametri;

@@ -10,22 +10,22 @@ using System;
 namespace GolfStore.Controllers
 {
 
-    [Route("api/[controller]")] // Määrittelee reitin: /api/Users
-    [ApiController] // Määrittää luokan API-kontrolleriksi
+    [Route("api/[controller]")] 
+    [ApiController] 
     public class UsersController : ControllerBase
     {
-        private readonly GolfStoreContext db; // Tietokantakonteksti
+        private readonly GolfStoreContext db; 
 
-        // Konstruktori, joka ottaa vastaan tietokantakontekstin (Dependency Injection)
+        // Konstruktori
         public UsersController(GolfStoreContext dbparametri)
         {
             db = dbparametri; // Asetetaan tietokantakonteksti
         }
 
-        ===================
+        
         // GET: api/Users
         // Hakee kaikki käyttäjät. Piilottaa salasanat.
-        ===================
+        
         [HttpGet]
         public ActionResult GetAll()
         {
@@ -39,10 +39,10 @@ namespace GolfStore.Controllers
             return Ok(users); // Palauttaa 200 OK ja käyttäjälistan
         }
 
-        ===================
+        
         // POST: api/Users
         // Uuden käyttäjän rekisteröinti
-        ===================
+        
         [HttpPost]
         [AllowAnonymous] // Kuka tahansa voi rekisteröityä (ei vaadi autentikointia)
         public ActionResult AddNew([FromBody] User u) // Ottaa käyttäjän tiedot pyynnön rungosta
@@ -63,10 +63,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        ===================
+        
         // GET: api/Users/{id}
         // Hakee yksittäisen käyttäjän tiedot ID:n perusteella
-        ===================
+        
         [HttpGet("{id}")]
         public ActionResult GetOne(int id)
         {
@@ -113,10 +113,10 @@ namespace GolfStore.Controllers
         }
 
 
-        ===================
+        
         // DELETE: api/Users/{id}
         // Käyttäjän poistaminen
-        ===================
+        
         [HttpDelete("{id}")]
         public ActionResult DeleteUser(int id)
         {
@@ -138,10 +138,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        ===================
+        
         // PUT: api/Users/{id}
         // Käyttäjän tietojen muokkaaminen
-        ===================
+        
         [HttpPut("{id}")]
         public ActionResult UpdateUser(int id, [FromBody] User updatedUser) // id on URL-reitistä, updatedUser pyynnön rungosta
         {
@@ -191,10 +191,10 @@ namespace GolfStore.Controllers
             }
         }
 
-        ===================
+        
         // PUT: api/Users/{id}/password
         // Salasanan päivittäminen erillisellä päätepisteellä
-        ===================
+        
         [HttpPut("{id}/password")]
         public ActionResult UpdatePassword(int id, [FromBody] User updatePassword) // Ottaa vastaan uuden salasanan sisältävän User-objektin
         {
