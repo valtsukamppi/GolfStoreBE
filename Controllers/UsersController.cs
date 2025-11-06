@@ -1,11 +1,11 @@
-﻿using GolfStore.Models; // Mallitiedot (esim. User, GolfStoreContext)
-using Microsoft.AspNetCore.Authorization; // Käyttöoikeusattribuutit ([AllowAnonymous], [Authorize])
-using Microsoft.AspNetCore.Http; // HTTP-kontekstiin liittyvät toiminnot
-using Microsoft.AspNetCore.Mvc; // API-kontrollerin perustoiminnot ([ApiController], ControllerBase, ActionResult)
-using Microsoft.EntityFrameworkCore; // Entity Framework Core -toiminnot (esim. Include)
-using System.Security.Claims; // Käyttäjän tunnistetiedot (Claims)
-using System.Linq; // LINQ-kyselyt (FirstOrDefault, AsEnumerable, foreach)
-using System; // Poikkeusten (Exception) käsittelyyn
+﻿using GolfStore.Models; 
+using Microsoft.AspNetCore.Authorization; 
+using Microsoft.AspNetCore.Http; 
+using Microsoft.AspNetCore.Mvc; 
+using Microsoft.EntityFrameworkCore; 
+using System.Security.Claims; 
+using System.Linq; 
+using System; 
 
 namespace GolfStore.Controllers
 {

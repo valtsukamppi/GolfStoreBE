@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-// using Microsoft.AspNetCore.Authorization; // Poistettu
-using GolfStore.Models; // Mallit, kuten Order, OrderItem, User jne.
+// using Microsoft.AspNetCore.Authorization;
+using GolfStore.Models; 
 using System.Linq;
-using Microsoft.EntityFrameworkCore; // Tarvitaan Include() ja ThenInclude() -metodeille
-using System.Security.Claims; // Tarvitaan käyttäjän rooli- ja ID-tietojen lukemiseen
-using System; // Tarvitaan DateTime.Now varten
+using Microsoft.EntityFrameworkCore; 
+using System.Security.Claims; 
+using System; 
 
 namespace GolfStore.Controllers
 {
@@ -204,7 +204,7 @@ namespace GolfStore.Controllers
 
         
         // GET: api/orders/myorders/{userId}
-        // Hakee kaikki tietyn käyttäjän tilaukset. Huom: Käyttöoikeustarkistus on poistettu.
+        // Hakee kaikki tietyn käyttäjän tilaukset.
         
         [HttpGet("myorders/{userId}")]
         public ActionResult GetUserOrders(int userId)
@@ -227,7 +227,7 @@ namespace GolfStore.Controllers
                     .Include(o => o.DeliveryOption)
           .Include(o => o.PaymentMethod)
           .Include(o => o.OrderItems)
-// Muotoillaan vastausolio
+                    // Muotoillaan vastausolio
                     .Select(o => new
                     {
                         o.OrderId,

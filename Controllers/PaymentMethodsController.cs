@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization; // Tarvitaan käyttöoikeuksien hallintaan (esim. [AllowAnonymous] ja [Authorize]).
-using Microsoft.AspNetCore.Http; // Sisältää HTTP-pyyntöihin liittyvät tyypit.
-using Microsoft.AspNetCore.Mvc; // Sisältää API-kontrollerin perustoiminnot.
-using GolfStore.Models; // Mallit (PaymentMethod, GolfStoreContext jne.)
-using System.Linq; // LINQ-kyselyihin (ToList, Any).
-using Microsoft.EntityFrameworkCore; // Entity Framework Core -toimintoihin (Include).
-using System.Security.Claims; // Käyttäjän tunnistetietojen käsittelyyn.
+﻿using Microsoft.AspNetCore.Authorization; 
+using Microsoft.AspNetCore.Http; 
+using Microsoft.AspNetCore.Mvc; 
+using GolfStore.Models; 
+using System.Linq; 
+using Microsoft.EntityFrameworkCore; 
+using System.Security.Claims; 
 
 namespace GolfStore.Controllers
 {
