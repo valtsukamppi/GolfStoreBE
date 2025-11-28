@@ -10,25 +10,25 @@ namespace GolfStore.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-        private readonly GolfStoreContext db; 
+        private readonly GolfStoreContext db;
 
-        
-        public ProductsController(GolfStoreContext dbparametri)
+        public ProductsController(GolfStoreContext dbparametri)
         {
             db = dbparametri;
         }
-     
-        // GET: api/products
-        // Palauttaa kaikki tuotteet listana, sisältäen tiedot brändeistä, malleista ja myyjästä.     
-        [HttpGet]
+
+        //================================================================================
+        // GET: api/products
+        // Palauttaa KAIKKI AKTIIVISET tuotteet (InventoryCount > 0).
+        //================================================================================
+        [HttpGet]
         public ActionResult GetAllProducts()
         {
             try
             {
-                // Haetaan kaikki Products-taulun tuotteet
-                var tuotteet = db.Products
-                    // Käytetään Select-operaatiota (projektiota) liitostaulujen (Brand, Model, User) tietojen noutamiseen
-                    // ja palautusmuodon muokkaamiseen (anonyymi objekti).
+                var tuotteet = db.Products
+                    // SUODATUS: Näytä vain tuotteet, joilla on varastosaldoa (> 0)
+                    .Where(p => p.InventoryCount > 0)
                     .Select(p => new
                     {
                         p.ProductId,
@@ -37,47 +37,47 @@ namespace GolfStore.Controllers
                         p.Price,
                         p.ImageUrl,
                         p.ListingDate,
-                        // Brand-tiedot (sisällytetään vain ID ja Name)
-                        Brand = p.Brand != null
-              ? new { p.Brand.BrandID, p.Brand.Name }
-              : null,
-                        // Model-tiedot (sisällytetään vain ID ja Name)
-                        Model = p.Model != null
-              ? new { p.Model.ModelID, p.Model.Name }
-              : null,
+                        p.InventoryCount, // UUSI KENTTÄ
+
+                        // Käytetään suoraa avainta ja navigaatio-ominaisuuksia tiedon hakuun
+                        p.BrandId,
+                        Brand = p.Brand != null ? new { p.Brand.BrandID, p.Brand.Name } : null,
+
+                        p.ModelId,
+                        Model = p.Model != null ? new { p.Model.ModelID, p.Model.Name } : null,
+
                         p.UserId,
-                        // Seller-tiedot (käyttäjä, joka tuotteen on listannut)
-                        Seller = new
+                        // Seller-tiedot
+                        Seller = p.User != null ? new
                         {
                             p.User.UserId,
                             p.User.FirstName,
                             p.User.LastName,
                             p.User.Email,
                             p.User.PhoneNumber
-                        }
+                        } : null
                     })
-          .ToList(); // Suoritetaan kysely ja muutetaan lista C#:n objektiksi
+                    .ToList();
 
-                return Ok(tuotteet); // Palauttaa 200 OK ja tuotelistan
-            }
+                return Ok(tuotteet);
+            }
             catch (Exception e)
             {
-                // Palauttaa 400 Bad Request, jos tapahtuu odottamaton virhe
-                return BadRequest($"Tapahtui virhe: {e.Message}");
+                return BadRequest($"Tapahtui virhe: {e.Message}");
             }
         }
-      
-        // GET: api/products/{id}
-        // Palauttaa yhden tuotteen id:n perusteella.      
-        [HttpGet("{id}")]
+
+        //================================================================================
+        // GET: api/products/{id}
+        // Palauttaa yhden tuotteen id:n perusteella (vain jos InventoryCount > 0).
+        //================================================================================
+        [HttpGet("{id}")]
         public ActionResult GetOneProductById(int id)
         {
             try
             {
-                // Haetaan tuote annetulla ProductId:llä
-                var tuote = db.Products
-          .Where(p => p.ProductId == id)
-                    // Projektio samalla tavalla kuin GetAll-metodissa
+                var tuote = db.Products
+                    .Where(p => p.ProductId == id && p.InventoryCount > 0) // SUODATUS: Vain aktiiviset
                     .Select(p => new
                     {
                         p.ProductId,
@@ -86,49 +86,56 @@ namespace GolfStore.Controllers
                         p.Price,
                         p.ImageUrl,
                         p.ListingDate,
-                        p.BrandID,
+                        p.InventoryCount, // UUSI KENTTÄ
+
+                        p.BrandId,
                         BrandName = p.Brand != null ? p.Brand.Name : null,
-                        p.ModelID,
+
+                        p.ModelId,
                         ModelName = p.Model != null ? p.Model.Name : null,
+
                         p.UserId,
-                        Seller = new
+                        Seller = p.User != null ? new
                         {
                             p.User.UserId,
                             p.User.FirstName,
                             p.User.LastName,
                             p.User.Email,
                             p.User.PhoneNumber
-                        }
+                        } : null
                     })
-          .FirstOrDefault(); // Palauttaa ensimmäisen tai nullin
+                    .FirstOrDefault();
 
-                // Jos tuotetta ei löydy, palautetaan 404 Not Found
-                if (tuote == null)
-                    return NotFound($"Tuotetta id:llä {id} ei löydy.");
+                if (tuote == null)
+                    return NotFound($"Tuotetta id:llä {id} ei löytynyt tai se on myyty loppuun.");
 
-                return Ok(tuote); // Palauttaa 200 OK ja tuoteobjektin
-            }
+                return Ok(tuote);
+            }
             catch (Exception e)
             {
-                // Palauttaa 400 Bad Request, jos tapahtuu odottamaton virhe
-                return BadRequest($"Tapahtui virhe: {e.Message}");
+                return BadRequest($"Tapahtui virhe: {e.Message}");
             }
         }
-      
-        // POST: api/products
-        // Lisää uuden tuotteen tietokantaan.       
-        [HttpPost]
+
+        //================================================================================
+        // POST: api/products
+        // Lisää uuden tuotteen. Asettaa InventoryCountin oletusarvon (1), jos se on nolla.
+        //================================================================================
+        [HttpPost]
         public ActionResult AddNew([FromBody] Product pro)
         {
-            // Lisää uuden tuotteen Products-kokoelmaan
-            db.Products.Add(pro);
-            // Tallentaa muutokset tietokantaan
-            db.SaveChanges();
-            // Palauttaa 200 OK ja luodun tuoteobjektin (sisältäen uuden ID:n)
-            return Ok(pro);
+            // Varmistetaan, että uusi tuote on aktiivinen, jos ei muuta aseteta
+            if (pro.InventoryCount == 0)
+            {
+                pro.InventoryCount = 1;
+            }
+
+            db.Products.Add(pro);
+            db.SaveChanges();
+            return Ok(pro);
         }
- 
-        // PUT: api/products/{id}
+
+        // PUT: api/products/{id}
         // Muokkaa olemassa olevaa tuotetta annetulla ID:llä.    
         [HttpPut("{id}")]
         public ActionResult EditProduct(int id, [FromBody] Product product)
@@ -147,8 +154,9 @@ namespace GolfStore.Controllers
                 tuote.Description = product.Description;
                 tuote.Price = product.Price;
                 tuote.ImageUrl = product.ImageUrl;
-                tuote.BrandID = product.BrandID;
-                tuote.ModelID = product.ModelID;
+                tuote.BrandId = product.BrandId;
+                tuote.ModelId = product.ModelId;
+                tuote.InventoryCount = product.InventoryCount;
 
                 // Tallennetaan muutokset tietokantaan (EF Core seuraa muutoksia automaattisesti)
                 db.SaveChanges();
@@ -166,54 +174,79 @@ namespace GolfStore.Controllers
                 return BadRequest($"Tapahtui virhe: {e.Message}");
             }
         }
- 
-        // DELETE: api/products/{id}
-        // Poistaa tuotteen annetulla ID:llä.
-        
-        [HttpDelete("{id}")]
+
+        //================================================================================
+        // PUT: api/products/setsold/{id}
+        // Merkitsee tuotteen myydyksi (InventoryCount = 0).
+        //================================================================================
+        [HttpPut("setsold/{id}")]
+        public ActionResult SetProductSold(int id)
+        {
+            try
+            {
+                var tuote = db.Products.FirstOrDefault(p => p.ProductId == id);
+
+                if (tuote == null)
+                    return NotFound($"Tuotetta id:llä {id} ei löydy.");
+
+                // Pehmeä poisto: Asetetaan InventoryCount nollaan (myyty/ei näy listalla)
+                tuote.InventoryCount = 0;
+
+                db.SaveChanges();
+
+                return Ok(new { message = $"Tuote '{tuote.Title}' merkittiin myydyksi (InventoryCount = 0)." });
+            }
+            catch (DbUpdateException e)
+            {
+                return BadRequest($"Päivitys epäonnistui: {e.InnerException?.Message ?? e.Message}");
+            }
+            catch (Exception e)
+            {
+                return BadRequest($"Tapahtui virhe: {e.Message}");
+            }
+        }
+
+        //================================================================================
+        // DELETE: api/products/{id}
+        // Fyysinen poisto (palauttaa virheen, jos viittaus olemassa).
+        //================================================================================
+        [HttpDelete("{id}")]
         public ActionResult Delete(int id)
         {
             try
             {
-                // Etsitään poistettava tuote ID:n perusteella
-                var tuote = db.Products.FirstOrDefault(p => p.ProductId == id);
+                var tuote = db.Products.FirstOrDefault(p => p.ProductId == id);
 
-                // Jos tuotetta ei löydy, palautetaan 404 Not Found
                 if (tuote == null)
                     return NotFound($"Tuotetta id:llä {id} ei löydy.");
 
-                // Poistetaan tuote tietokantakokoelmasta
-                db.Products.Remove(tuote);
-                // Tallennetaan muutokset tietokantaan
-                db.SaveChanges();
+                db.Products.Remove(tuote);
+                db.SaveChanges();
 
-                // Palauttaa 200 OK ja poistoviestin
-                return Ok(new { message = $"Tuote '{tuote.Title}' poistettiin." });
+                return Ok(new { message = $"Tuote '{tuote.Title}' poistettiin." });
             }
             catch (DbUpdateException e)
             {
-                // Käsittelee tietokannan tallennukseen liittyvät virheet (esim. ulkoisten avainten rajoitukset)
-                return BadRequest($"Poisto epäonnistui: {e.InnerException?.Message ?? e.Message}");
+                // Selkeä virheviesti viite-eheysrikkomukselle
+                return BadRequest($"Poisto epäonnistui (Viite-eheysrikkomus): Käytä 'setsold'-päätepistettä piilottaaksesi tuotteen. Virhe: {e.InnerException?.Message ?? e.Message}");
             }
             catch (Exception e)
             {
-                // Käsittelee muut odottamattomat virheet
-                return BadRequest($"Tapahtui virhe: {e.Message}");
+                return BadRequest($"Tapahtui virhe: {e.Message}");
             }
         }
 
-        // GET: api/products/title/{title}
-        // Palauttaa tuotteet, joiden otsikko sisältää annetun merkkijonon.
-        
-        [HttpGet("title/{title}")]
+        //================================================================================
+        // GET: api/products/title/{title}
+        // Palauttaa tuotteet, joiden otsikko sisältää annetun merkkijonon (InventoryCount > 0).
+        //================================================================================
+        [HttpGet("title/{title}")]
         public ActionResult GetByTitle(string title)
         {
             try
             {
-                // Hakee tuotteet, joiden Title-kenttä sisältää annetun merkkijonon (case-sensitive riippuen tietokannan asetuksista)
-                var prod = db.Products
-          .Where(p => p.Title.Contains(title))
-                    // Projektio tietojen noutamiseksi ja muodon muokkaamiseksi
+                var prod = db.Products
+                    .Where(p => p.Title.Contains(title) && p.InventoryCount > 0) // SUODATUS: Vain aktiiviset
                     .Select(p => new
                     {
                         p.ProductId,
@@ -222,30 +255,32 @@ namespace GolfStore.Controllers
                         p.Price,
                         p.ImageUrl,
                         p.ListingDate,
-                        p.BrandID,
+                        p.InventoryCount, // UUSI KENTTÄ
+
+                        p.BrandId,
                         BrandName = p.Brand != null ? p.Brand.Name : null,
-                        p.ModelID,
+
+                        p.ModelId,
                         ModelName = p.Model != null ? p.Model.Name : null,
+
                         p.UserId,
-                        Seller = new
+                        Seller = p.User != null ? new
                         {
                             p.User.UserId,
                             p.User.FirstName,
                             p.User.LastName,
                             p.User.Email,
                             p.User.PhoneNumber
-                        }
+                        } : null
                     })
-          .ToList(); // Suoritetaan kysely ja muutetaan lista C#:n objektiksi
+                    .ToList();
 
-                return Ok(prod); // Palauttaa 200 OK ja löydetyt tuotteet
-            }
+                return Ok(prod);
+            }
             catch (Exception ex)
             {
-                // Palauttaa 400 Bad Request, jos tapahtuu odottamaton virhe
-                return BadRequest($"Tapahtui virhe: {ex.Message}");
+                return BadRequest($"Tapahtui virhe: {ex.Message}");
             }
         }
     }
-
 }

@@ -19,7 +19,11 @@ public partial class GolfStoreContext : DbContext
 
     public virtual DbSet<Address> Addresses { get; set; }
 
+    public virtual DbSet<Brand> Brands { get; set; }
+
     public virtual DbSet<DeliveryOption> DeliveryOptions { get; set; }
+
+    public virtual DbSet<Model> Models { get; set; }
 
     public virtual DbSet<Order> Orders { get; set; }
 
@@ -30,9 +34,6 @@ public partial class GolfStoreContext : DbContext
     public virtual DbSet<Product> Products { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
-
-    public virtual DbSet<Brand> Brands { get; set; }
-    public virtual DbSet<Model> Models { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -63,10 +64,38 @@ public partial class GolfStoreContext : DbContext
                 .HasConstraintName("FK_Addresses_Users");
         });
 
+        modelBuilder.Entity<Brand>(entity =>
+        {
+            entity.HasKey(e => e.BrandID).HasName("PK__Brand__DAD4F3BEAE931409");
+
+            entity.ToTable("Brand");
+
+            entity.HasIndex(e => e.Name, "UQ__Brand__737584F65A025140").IsUnique();
+
+            entity.Property(e => e.BrandID).HasColumnName("BrandID");
+            entity.Property(e => e.Name).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<DeliveryOption>(entity =>
         {
             entity.Property(e => e.Cost).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Name).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<Model>(entity =>
+        {
+            entity.HasKey(e => e.ModelID).HasName("PK__Model__E8D7A1CCB9079E92");
+
+            entity.ToTable("Model");
+
+            entity.Property(e => e.ModelID).HasColumnName("ModelID");
+            entity.Property(e => e.BrandID).HasColumnName("BrandID");
+            entity.Property(e => e.Name).HasMaxLength(100);
+
+            entity.HasOne(d => d.Brand).WithMany(p => p.Models)
+                .HasForeignKey(d => d.BrandID)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__Model__BrandID__5441852A");
         });
 
         modelBuilder.Entity<Order>(entity =>
@@ -74,6 +103,10 @@ public partial class GolfStoreContext : DbContext
             entity.Property(e => e.OrderDate).HasColumnType("datetime");
             entity.Property(e => e.Status).HasMaxLength(50);
             entity.Property(e => e.TotalAmount).HasColumnType("decimal(10, 2)");
+
+            entity.HasOne(d => d.Address).WithMany(p => p.Orders)
+                .HasForeignKey(d => d.AddressId)
+                .HasConstraintName("FK_Orders_Address");
 
             entity.HasOne(d => d.Buyer).WithMany(p => p.Orders)
                 .HasForeignKey(d => d.BuyerId)
@@ -112,28 +145,27 @@ public partial class GolfStoreContext : DbContext
         });
 
         modelBuilder.Entity<Product>(entity =>
-        {          
+        {
+            entity.Property(e => e.BrandId).HasColumnName("BrandID");
             entity.Property(e => e.ImageUrl).HasMaxLength(255);
+            entity.Property(e => e.InventoryCount).HasDefaultValue(1);
             entity.Property(e => e.ListingDate).HasColumnType("datetime");
+            entity.Property(e => e.ModelId).HasColumnName("ModelID");
             entity.Property(e => e.Price).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Title).HasMaxLength(100);
+
+            entity.HasOne(d => d.Brand).WithMany(p => p.Products)
+                .HasForeignKey(d => d.BrandId)
+                .HasConstraintName("FK_Product_Brand");
+
+            entity.HasOne(d => d.Model).WithMany(p => p.Products)
+                .HasForeignKey(d => d.ModelId)
+                .HasConstraintName("FK_Product_Model");
 
             entity.HasOne(d => d.User).WithMany(p => p.Products)
                 .HasForeignKey(d => d.UserId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Products_Users");
-
-            entity.HasOne(d => d.Brand)
-                .WithMany(p => p.Products)
-                .HasForeignKey(d => d.BrandID)
-                .OnDelete(DeleteBehavior.SetNull)
-                .HasConstraintName("FK_Products_Brands");
-
-            entity.HasOne(d => d.Model)
-                .WithMany(p => p.Products)
-                .HasForeignKey(d => d.ModelID)
-                .OnDelete(DeleteBehavior.SetNull)
-                .HasConstraintName("FK_Products_Models");
         });
 
         modelBuilder.Entity<User>(entity =>
@@ -149,25 +181,6 @@ public partial class GolfStoreContext : DbContext
                 .HasForeignKey(d => d.AccesslevelId)
                 .HasConstraintName("FK_Users_AccessLevels");
         });
-
-        modelBuilder.Entity<Brand>(entity =>
-        {
-            entity.HasKey(e => e.BrandID);
-            entity.Property(e => e.Name).HasMaxLength(50).IsRequired();
-        });
-
-        modelBuilder.Entity<Model>(entity =>
-        {
-            entity.HasKey(e => e.ModelID);
-            entity.Property(e => e.Name).HasMaxLength(100).IsRequired();
-
-            entity.HasOne(d => d.Brand)
-                .WithMany(p => p.Models)
-                .HasForeignKey(d => d.BrandID)
-                .OnDelete(DeleteBehavior.Cascade)
-                .HasConstraintName("FK_Models_Brands");
-        });
-
 
         OnModelCreatingPartial(modelBuilder);
     }

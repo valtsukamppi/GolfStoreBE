@@ -19,14 +19,15 @@ public partial class Order
 
     public decimal TotalAmount { get; set; }
 
-    public int AddressId { get; set; }
+    public int? AddressId { get; set; }
 
-    public virtual User? Buyer { get; set; }
+    public virtual Address? Address { get; set; }
+
+    public virtual User? Buyer { get; set; } 
 
     public virtual DeliveryOption? DeliveryOption { get; set; } 
 
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
-    public virtual PaymentMethod? PaymentMethod { get; set; }
-    public virtual Address? Address { get; set; } 
+    public virtual PaymentMethod? PaymentMethod { get; set; } 
 }
