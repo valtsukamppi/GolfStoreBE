@@ -37,7 +37,7 @@ namespace GolfStore.Controllers
                         p.Price,
                         p.ImageUrl,
                         p.ListingDate,
-                        p.InventoryCount, // UUSI KENTTÄ
+                        p.InventoryCount, 
 
                         // Käytetään suoraa avainta ja navigaatio-ominaisuuksia tiedon hakuun
                         p.BrandId,
@@ -255,7 +255,7 @@ namespace GolfStore.Controllers
                         p.Price,
                         p.ImageUrl,
                         p.ListingDate,
-                        p.InventoryCount, // UUSI KENTTÄ
+                        p.InventoryCount, 
 
                         p.BrandId,
                         BrandName = p.Brand != null ? p.Brand.Name : null,

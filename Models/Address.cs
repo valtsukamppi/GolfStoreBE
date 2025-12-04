@@ -7,7 +7,7 @@ public partial class Address
 {
     public int AddressId { get; set; }
 
-    public int UserId { get; set; }
+    public int UserId { get; set; } 
 
     public string StreetAddress { get; set; } = null!;
 
