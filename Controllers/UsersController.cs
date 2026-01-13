@@ -47,8 +47,6 @@ namespace GolfStore.Controllers
         {
             try
             {
-                // Voit lisätä tähän logiikan salasanan hashaukseen
-                // Esim. u.Password = HashSalasana(u.Password);
 
                 db.Users.Add(u); // Lisätään uusi käyttäjä kontekstiin
                 db.SaveChanges(); // Tallennetaan muutokset tietokantaan
@@ -164,9 +162,8 @@ namespace GolfStore.Controllers
                 // Salasanan päivitys vain jos uusi salasana on annettu
                 if (!string.IsNullOrEmpty(updatedUser.Password))
                 {
-                    // Tässä tulisi käyttää salasana-hashing-funktiota
-                    // user.Password = HashSalasana(updatedUser.Password);
-                    user.Password = updatedUser.Password; // VAROITUS: Käytä hashausta
+                    
+                    user.Password = updatedUser.Password; 
                 }
 
                 // Adminin oikeudet käyttäjäroolin muokkaamiseen
